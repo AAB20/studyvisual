@@ -38,7 +38,9 @@ there is one. Every `sv.py` command prints JSON; read it.
   Asking for videos ("make a video", "فيديو", "video", "ڤیدیۆ", "vîdyo") means mode `visual`.
 - `--as FILE=TYPE` override a classification; `--priority TYPE=N` override source priority (1 = most authority).
 - `--progress FILE` a `progress-*.json` exported from the study page (for analytics and `revision`).
-- `--paper X` legacy route: run the **arxivisual** skill with X and the remaining flags, and stop here.
+- `--paper X`: research papers are a separate skill, arXivisual (github.com/AAB20/arxivisual-skill). If an
+  `arxivisual` skill is installed, run it with X and the remaining flags and stop here; otherwise tell the user it is
+  not installed and where to get it, and stop.
 
 ## Rules (apply to you and to every agent you launch)
 1. **Never fabricate citations.** A citation is `{source_id, page, quote}`; `quote` is copied from `sv.py show` or

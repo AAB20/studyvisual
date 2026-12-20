@@ -1,13 +1,13 @@
 {
   "name": "studyvisual",
   "version": "1.0.0",
-  "description": "Turn course material (PDF, Word, PowerPoint, Excel, e-books, code, subtitles, archives and more) into a cited, offline study pack in English, Arabic, Turkish or Kurdish: summaries, explanations, mind maps, practice tests, FSRS flashcards, formula sheet and an interactive study page. Works with Claude Code, Codex, Gemini CLI, Copilot, Cursor, Windsurf and OpenCode (see install.py). Includes the arXivisual skill for narrated Manim paper explainers.",
+  "description": "Turn course material (PDF, Word, PowerPoint, Excel, e-books, code, subtitles, archives and more) into a cited, offline study pack in English, Arabic, Turkish or Kurdish: summaries, explanations, mind maps, practice tests, FSRS flashcards, formula sheet and an interactive study page. Works with Claude Code, Codex, Gemini CLI, Copilot, Cursor, Windsurf and OpenCode (see install.py).",
   "author": {
     "name": "AAB20",
     "url": "https://github.com/AAB20"
   },
-  "homepage": "https://github.com/AAB20/arxivisual-skill",
-  "repository": "https://github.com/AAB20/arxivisual-skill",
+  "homepage": "https://github.com/AAB20/studyvisual",
+  "repository": "https://github.com/AAB20/studyvisual",
   "license": "Apache-2.0",
   "keywords": [
     "study",
@@ -19,18 +19,12 @@
     "arabic",
     "turkish",
     "kurdish",
-    "manim",
-    "arxiv"
+    "manim"
   ],
   "skills": [
     "./.claude/skills/"
   ],
   "agents": [
-    "./.claude/agents/arxiv-manim-generator.md",
-    "./.claude/agents/arxiv-section-analyzer.md",
-    "./.claude/agents/arxiv-translator.md",
-    "./.claude/agents/arxiv-visual-qa.md",
-    "./.claude/agents/arxiv-viz-planner.md",
     "./.claude/agents/sv-academic-summarizer.md",
     "./.claude/agents/sv-assessment.md",
     "./.claude/agents/sv-flashcard.md",

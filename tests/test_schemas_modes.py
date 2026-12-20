@@ -1,4 +1,4 @@
-"""Schema files in sync, validator agrees with jsonschema, mode planning, and the legacy arXivisual skill."""
+"""Schema files in sync, validator agrees with jsonschema, and mode planning."""
 import json
 import os
 import subprocess
@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from helpers import ARTIFACTS, AXV_SCRIPTS, ROOT, SV_SCRIPTS, CourseFixture, resolve, run_sv, source_ids
+from helpers import ARTIFACTS, ROOT, SV_SCRIPTS, CourseFixture, resolve, run_sv, source_ids
 from svlib.modes import MODES, steps_for
 from svlib.schemas import SCHEMAS
 from svlib.validate import check_schema
@@ -134,49 +134,6 @@ class DocsExamplesTests(unittest.TestCase):
             self.assertTrue(text.startswith(f"---\nname: sv-{name}\n"), name)
             self.assertIn("\ndescription: ", text.split("---")[1])
             self.assertIn("\ntools: ", text.split("---")[1])
-
-
-class LegacyArxivisualTests(unittest.TestCase):
-    """The original pipeline must keep working next to Studyvisual."""
-
-    def test_skill_and_agents_still_present(self):
-        self.assertTrue((ROOT / ".claude/skills/arxivisual/SKILL.md").exists())
-        for a in ("arxiv-section-analyzer", "arxiv-viz-planner", "arxiv-manim-generator", "arxiv-visual-qa", "arxiv-translator"):
-            self.assertTrue((ROOT / f".claude/agents/{a}.md").exists(), a)
-
-    def test_pdf_sections_parses_fixture_pdf(self):
-        sys.path.insert(0, str(AXV_SCRIPTS))
-        try:
-            import pdf_sections
-        finally:
-            sys.path.remove(str(AXV_SCRIPTS))
-        data = (CourseFixture.inputs() / "Algorithms_textbook_chapter2.pdf").read_bytes()
-        res = pdf_sections.parse_pdf_bytes(data)
-        self.assertTrue(res["sections"])
-        self.assertIn("Quicksort", json.dumps(res))
-
-    def test_example_scene_passes_static_validator(self):
-        env = dict(os.environ, PYTHONIOENCODING="utf-8")
-        p = subprocess.run([sys.executable, str(AXV_SCRIPTS / "validate_scene.py"),
-                            str(ROOT / ".claude/skills/arxivisual/references/example_scene.py"), "--lang", "en"],
-                           capture_output=True, text=True, encoding="utf-8", env=env)
-        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
-        self.assertTrue(json.loads(p.stdout)["ok"])
-
-    def test_build_reader_on_minimal_paper(self):
-        tmp = Path(tempfile.mkdtemp()) / "2401.00001"
-        (tmp / "en").mkdir(parents=True)
-        (tmp / "paper.json").write_text(json.dumps({
-            "arxiv_id": "2401.00001", "kind": "arxiv", "title": "A Test Paper", "authors": ["A. Author"],
-            "abstract": "We test $x^2$.",
-            "sections": [{"id": "S1", "title": "Introduction", "text": "Text of the introduction.", "equations": []}]}),
-            encoding="utf-8")
-        env = dict(os.environ, PYTHONIOENCODING="utf-8")
-        p = subprocess.run([sys.executable, str(AXV_SCRIPTS / "build_reader.py"), str(tmp), "--lang", "en"],
-                           capture_output=True, text=True, encoding="utf-8", env=env)
-        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
-        html = next(tmp.rglob("*.html")).read_text(encoding="utf-8")
-        self.assertIn("A Test Paper", html)
 
 
 if __name__ == "__main__":

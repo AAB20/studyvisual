@@ -51,7 +51,7 @@ Needs the Manim setup (see INSTALL). Videos appear under their topic in **Explan
 
 ## 8. A research paper (legacy)
 ```
-/studyvisual --paper 1706.03762 --lang ar      # same as /arxivisual 1706.03762 --lang ar
+/studyvisual --paper 1706.03762 --lang ar      # runs /arxivisual, if that separate skill is installed
 ```
 
 ## Working with sources by hand

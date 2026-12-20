@@ -10,8 +10,8 @@ extra LLM API key, database or cloud service is needed.
 **Every statement points back to a page** of a file you gave, or is labelled as an AI explanation. A validator checks
 each quoted passage against the cited page before anything reaches the study page, and removes what fails.
 
-Studyvisual grew out of [arXivisual](docs/ARXIVISUAL.md) (narrated Manim videos for research papers). That pipeline
-is still here, unchanged: `/arxivisual <paper>` or `/studyvisual --paper <paper>`.
+Studyvisual grew out of [arXivisual](https://github.com/AAB20/arxivisual-skill) (narrated Manim videos for research
+papers), which is now a separate project. Install it too if you want `/studyvisual --paper <paper>`.
 
 [العربية](README.ar.md) · [Türkçe](README.tr.md) · [کوردی (سۆرانی)](README.ckb.md) · [Kurdî (Kurmancî)](README.kmr.md)
 
@@ -21,7 +21,7 @@ is still here, unchanged: `/arxivisual <paper>` or `/studyvisual --paper <paper>
 /studyvisual week3_slides.pptx notes.docx --mode flashcards,mindmap --export anki,md --lang tr
 /studyvisual output/cs201 --mode revision --progress progress-cs201.json
 /studyvisual lectures/ --mode visual --narration system  # explainer videos with offline voices
-/studyvisual --paper 1706.03762 --lang ar        # the original arXivisual video pipeline
+/studyvisual lectures/ --mode visual --lang ar   # animated explainer videos in Arabic
 ```
 
 ## What you get
@@ -60,10 +60,10 @@ Details: [docs/en/ARCHITECTURE.md](docs/en/ARCHITECTURE.md) · agents: [docs/en/
 
 ## Install as a Claude Code plugin
 ```
-/plugin marketplace add AAB20/arxivisual-skill
+/plugin marketplace add AAB20/studyvisual
 /plugin install studyvisual@studyvisual
 ```
-This adds both skills (`/studyvisual`, `/arxivisual`) and their 16 agents to every project. Then install the Python
+This adds `/studyvisual` and its 11 agents to every project. Then install the Python
 packages below once; the scripts run with the Python on your `PATH`.
 
 ## Install for other AI agents
@@ -112,8 +112,8 @@ Optional: LibreOffice (legacy and Apple/OpenDocument office files), `genanki` (A
 `requirements.txt` plus FFmpeg and LaTeX ([docs/en/INSTALL.md](docs/en/INSTALL.md)).
 
 Open this folder in Claude Code and run `/studyvisual <files>`. To use it in other projects, copy
-`.claude/skills/studyvisual` to `~/.claude/skills/` (add `.claude/skills/arxivisual` only for `--paper`), and
-`.claude/agents/sv-*.md` (and `arxiv-*.md` for `--paper`) to `~/.claude/agents/`.
+`.claude/skills/studyvisual` to `~/.claude/skills/` and `.claude/agents/sv-*.md` to `~/.claude/agents/`
+(or run `python install.py --platform claude`).
 
 Output goes to `output/<course-id>/` ([docs/en/FORMATS.md](docs/en/FORMATS.md)):
 ```
@@ -131,17 +131,17 @@ narration) are used only if you configure them yourself.
 ```bash
 python -m unittest discover -s tests -v
 ```
-174 tests (two Manim tests skipped when Manim is missing) on synthetic fixtures (English/Arabic/Turkish PDFs, Sorani and Kurmanji documents, a DOCX handout, a PPTX, a past exam, about 30 other file formats, a conflicting
+170 tests (two Manim tests skipped when Manim is missing) on synthetic fixtures (English/Arabic/Turkish PDFs, Sorani and Kurmanji documents, a DOCX handout, a PPTX, a past exam, about 30 other file formats, a conflicting
 definition, a scanned page, a damaged PDF, formulas and code): extraction, classification, citations, validation
 (including 15 deliberately broken artifacts), study-page payload, RTL build, exports, FSRS (Python vs the page's
-JavaScript), analytics, schemas, and the legacy arXivisual scripts. See [docs/en/LIMITATIONS.md](docs/en/LIMITATIONS.md)
+JavaScript), analytics, schemas, the installer and the video engines. See [docs/en/LIMITATIONS.md](docs/en/LIMITATIONS.md)
 for what is not covered.
 
 ## Documentation
 English: [install](docs/en/INSTALL.md) · [CLI](docs/en/CLI.md) · [workflows](docs/en/WORKFLOWS.md) ·
 [architecture](docs/en/ARCHITECTURE.md) · [agents](docs/en/AGENTS.md) · [schemas](docs/en/SCHEMAS.md) ·
 [formats](docs/en/FORMATS.md) · [troubleshooting](docs/en/TROUBLESHOOTING.md) · [limitations](docs/en/LIMITATIONS.md)
-· [changelog](CHANGELOG.md) · [migration from arXivisual](docs/MIGRATION_PLAN.md) · [arXivisual guide](docs/ARXIVISUAL.md)
+· [changelog](CHANGELOG.md) · [how it grew out of arXivisual](docs/MIGRATION_PLAN.md)
 
 العربية: [README.ar.md](README.ar.md) · [دليل الاستخدام](docs/ar/GUIDE.md)
 Türkçe: [README.tr.md](README.tr.md) · [Kullanım kılavuzu](docs/tr/GUIDE.md)

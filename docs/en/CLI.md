@@ -33,7 +33,7 @@ failure. The skill runs these for you; you can also run them directly.
 | `--as FILE=TYPE` | `LECTURE`, `PROFESSOR_NOTES`, `TEXTBOOK`, `ACADEMIC_REFERENCE`, `PAST_EXAM`, `SUPPLEMENTARY_MATERIAL` | automatic |
 | `--priority TYPE=N` | 1 (most authority) … 9 | see source policy |
 | `--progress FILE` | `progress-*.json` from the study page | - |
-| `--paper X` | arXiv id/URL or PDF → legacy arXivisual pipeline | - |
+| `--paper X` | arXiv id/URL or PDF → the separate arXivisual skill, when installed | - |
 
 ## Modes
 | Mode | Produces |

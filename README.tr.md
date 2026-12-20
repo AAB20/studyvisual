@@ -12,7 +12,7 @@ Türkçe, İngilizce, Arapça (sağdan sola) ve Kürtçe (Sorani ve Kurmanci) de
 /studyvisual dersler/ kitap_bolum2.pdf vize_2024.pdf --mode exam --lang tr
 /studyvisual hafta3.pptx notlar.docx --mode flashcards,mindmap --export anki,md --lang tr
 /studyvisual output/blm201 --mode revision --progress progress-blm201.json
-/studyvisual --paper 1706.03762 --lang tr        # orijinal arXivisual video hattı
+/studyvisual dersler/ --mode visual --lang tr   # animasyonlu açıklama videoları
 ```
 
 ## Neler üretir

@@ -14,9 +14,9 @@ was not.
 | 5 | Offline interactive study page (en/ar/tr/ckb/kmr, light/dark, search, practice + timed exam, flashcards, planner, progress export/import) | done | payload tests; manual browser check of every tab, grading of each question type, flashcard flow, theme, search, progress export, Arabic RTL page |
 | 6 | Exports: Markdown, answer key, CSV, Anki text, `.apkg` (genanki), PDF, mind-map files | done (`.apkg` untested: genanki not installed) | `ValidateBuildTests` |
 | 7 | Nine agents + orchestrating skill, modes and parallel waves | done | agent files reviewed against the validator rules; `modes` tests. Agents were not run end-to-end on a real course in this session |
-| 8 | Backward compatibility (arXivisual skill, agents, scripts unchanged; `--paper` route; videos reuse) | done | `LegacyTests` (PDF parsing, scene validator, reader build) |
+| 8 | Backward compatibility (`--paper` routes to arXivisual; arXivisual moved to its own repository afterwards) | done | arXivisual's own tests, in github.com/AAB20/arxivisual-skill |
 | 9 | Documentation (en/ar/tr), changelog, tests | done | this file, `README*.md`, `docs/` |
 
 ## Test run
-`python -m unittest discover -s tests` - 174 tests, all passing on Windows 11, Python 3.15 (2 skipped without Manim; with `SV_MANIM_PYTHON` pointing at Python 3.11 + Manim 0.22.1 all 174 run and pass, LaTeX not installed) (PyMuPDF 1.28.2, LibreOffice, FFmpeg,
+`python -m unittest discover -s tests` - 170 tests, all passing on Windows 11, Python 3.15 (2 skipped without Manim; with `SV_MANIM_PYTHON` pointing at Python 3.11 + Manim 0.22.1 all 170 run and pass, LaTeX not installed) (PyMuPDF 1.28.2, LibreOffice, FFmpeg,
 python-docx, jsonschema, Node for the FSRS parity test). Python 3.11 byte-compiles all scripts and tests.

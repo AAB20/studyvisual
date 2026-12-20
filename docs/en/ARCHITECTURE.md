@@ -9,8 +9,8 @@
 - **Fail visibly, degrade gracefully.** A scanned page without OCR, a damaged PDF, a missing optional package or an
   invalid artifact is reported and skipped; the rest of the pack still builds.
 - **No mandatory services.** No database, no server, no API key. Files are JSON; the study page is one HTML file.
-- **Backward compatible.** The arXivisual skill, its agents and scripts are untouched; Studyvisual reuses them for
-  videos.
+- **Self-contained.** Videos use the Manim engine bundled in `scripts/manim` (adapted from arXivisual, now a
+  separate project) or the built-in slide engine.
 
 ## Layout
 ```
@@ -38,9 +38,7 @@
       i18n.py                    UI strings (scripts/i18n/{en,ar,tr}.json)
     scripts/assets/              study.js, study.css, fsrs.js
     scripts/templates/study.html page template
-  skills/arxivisual/             legacy pipeline (unchanged)
   agents/sv-*.md                 9 Studyvisual agents
-  agents/arxiv-*.md              5 arXivisual agents (reused for videos)
 tests/                           unittest suite + synthetic fixtures + example artifacts
 ```
 

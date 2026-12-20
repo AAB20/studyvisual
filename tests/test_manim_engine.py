@@ -1,4 +1,4 @@
-"""The arXivisual Manim engine bundled in studyvisual/scripts/manim: Kurdish language checks in the validator,
+"""The Manim engine bundled in studyvisual/scripts/manim (adapted from arXivisual): Kurdish language checks in the validator,
 subtitle conversion, offline/silent narration choice, and `sv.py video --engine manim` wiring.
 Manim itself is not needed: the runtime is loaded against a small stand-in for the manim packages."""
 import json

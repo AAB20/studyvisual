@@ -1,4 +1,4 @@
-"""Reference scene for arxiv-manim-generator. Works unchanged for ar / tr / en:
+"""Reference scene for sv-manim-generator. Works unchanged for ar / tr / en:
 only the strings differ. This copy uses Arabic on-screen text and narration."""
 from manim import *
 from manim_voiceover import VoiceoverScene

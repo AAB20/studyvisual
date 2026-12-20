@@ -12,11 +12,11 @@ the orchestrator, reads the rules in `.claude/skills/studyvisual/references/`, w
 | `sv-mindmap` | `mindmaps/mindmap.json` | hierarchy + typed relations |
 | `sv-assessment` | `assessments/question-bank.json` | 10 question types, practice exams, no predictions |
 | `sv-flashcard` | `flashcards/flashcards.json` | 6 formats, one fact per card, stable ids |
-| `sv-visual-explainer` | `visual/paper.json`, `visual/candidates.json` | hands chosen topics to the arXivisual video agents |
+| `sv-visual-explainer` | `visual/paper.json`, `visual/candidates.json` | storyboard plans for `sv.py video` |
 | `sv-localization` | `<name>.<lang>.json`, glossary translations | keeps ids, citations, quotes, math, code |
 | `sv-quality-assurance` | `qa/qa-report.json` | re-derives answer keys, checks support, tone, terminology |
 
-Reused from arXivisual for videos: `arxiv-viz-planner`, `arxiv-manim-generator`, `arxiv-visual-qa`.
+Video agents: `sv-manim-generator` (hand-written Manim scenes), `sv-visual-qa` (frame checks).
 
 ## Why subagents
 Each agent starts with a clean context, so large courses can be split (one summarizer per chapter, one assessment

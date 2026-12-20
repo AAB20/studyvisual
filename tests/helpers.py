@@ -11,7 +11,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SV_SCRIPTS = ROOT / ".claude" / "skills" / "studyvisual" / "scripts"
-AXV_SCRIPTS = ROOT / ".claude" / "skills" / "arxivisual" / "scripts"
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 ARTIFACTS = FIXTURES / "artifacts"
 

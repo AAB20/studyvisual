@@ -25,4 +25,4 @@
 | Progress from an older build missing | course id changed | keep the same `--course-id` when rebuilding |
 | `study.html` opened from a different folder shows no source links | links are relative to the course folder | keep `study.html` inside the course folder, or use `--copy-sources` |
 | Windows console shows `?` instead of Arabic | console code page | the scripts force UTF-8 output; in old consoles run `chcp 65001` |
-| Videos missing in mode visual | Manim/FFmpeg/LaTeX missing or render failed | `python .claude/skills/arxivisual/scripts/doctor.py`; the rest of the pack is unaffected |
+| Videos missing in mode visual | Manim/FFmpeg/LaTeX missing or render failed | `python .claude/skills/studyvisual/scripts/manim/doctor.py` (or `sv.py doctor`); the rest of the pack is unaffected |

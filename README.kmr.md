@@ -23,7 +23,7 @@ Bi kurdiya kurmancî, kurdiya soranî (ji rastê ber bi çepê), erebî, tirkî 
 ## Sazkirin
 Wek plugin di Claude Code de:
 ```
-/plugin marketplace add AAB20/arxivisual-skill
+/plugin marketplace add AAB20/studyvisual
 /plugin install studyvisual@studyvisual
 ```
 Paşê Python 3.10 an nûtir bi PyMuPDF:

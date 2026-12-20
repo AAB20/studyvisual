@@ -25,7 +25,7 @@
 ## دامەزراندن
 وەک plugin لە Claude Code:
 ```
-/plugin marketplace add AAB20/arxivisual-skill
+/plugin marketplace add AAB20/studyvisual
 /plugin install studyvisual@studyvisual
 ```
 پاشان Python 3.10 یان نوێتر لەگەڵ PyMuPDF:

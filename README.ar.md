@@ -14,7 +14,7 @@
 /studyvisual lectures/ textbook_ch2.pdf midterm_2024.pdf --mode exam --lang ar
 /studyvisual week3_slides.pptx notes.docx --mode flashcards,mindmap --export anki,md --lang ar
 /studyvisual output/cs201 --mode revision --progress progress-cs201.json
-/studyvisual --paper 1706.03762 --lang ar        # خط arXivisual الأصلي للفيديوهات
+/studyvisual lectures/ --mode visual --lang ar   # فيديوهات شرح متحركة
 ```
 
 ## ماذا تحصل عليه

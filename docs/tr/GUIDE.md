@@ -31,7 +31,7 @@ py -3.12 -m venv .venv
 | `--export` | `html`, `md`, `csv`, `anki`, `pdf`, `mindmap` |
 | `--as` | dosya türünü elle belirleme: `"vize.pdf=PAST_EXAM"` |
 | `--progress` | çalışma sayfasından dışa aktarılan ilerleme dosyası (`revision` modu için) |
-| `--paper` | arXiv makalesi veya araştırma PDF'i → eski arXivisual hattı |
+| `--paper` | arXiv makalesi veya araştırma PDF'i → kuruluysa ayrı arXivisual becerisi |
 
 Studyvisual dosyaları, klasörleri ve arşivleri birlikte okur; biçimlerin tam listesi `docs/en/FORMATS.md` dosyasındadır. Yanlış veya eksik uzantı, dosyanın içeriğinden anlaşılır.
 

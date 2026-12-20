@@ -44,7 +44,6 @@ class InstallTest(unittest.TestCase):
                     self.assertNotIn("argument-hint", fields, name)
             self.assertTrue((self.p / proj / "studyvisual/scripts/sv.py").is_file())
             self.assertTrue((self.p / proj / "studyvisual/references/agents/sv-flashcard.md").is_file())
-            self.assertTrue((self.p / proj / "arxivisual/references/agents/arxiv-viz-planner.md").is_file())
             self.assertFalse(list((self.p / proj).rglob("__pycache__")))
         self.assertIn("argument-hint", (self.p / ".claude/skills/studyvisual/SKILL.md").read_text(encoding="utf-8"))
 
@@ -133,7 +132,7 @@ class InstallTest(unittest.TestCase):
 
     def test_agent_copies_in_skills_match(self):
         for f in (ROOT / ".claude/agents").glob("*.md"):
-            skill = "studyvisual" if f.name.startswith("sv-") else "arxivisual"
+            skill = next(s for s, pre in install.AGENT_PREFIX.items() if f.name.startswith(pre))
             copy = ROOT / ".claude/skills" / skill / "references/agents" / f.name
             self.assertEqual(copy.read_bytes(), f.read_bytes(), f.name)
 

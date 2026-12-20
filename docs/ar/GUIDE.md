@@ -33,7 +33,7 @@ py -3.12 -m venv .venv
 | ‎`--export`‎ | ‎`html`‎، ‎`md`‎، ‎`csv`‎، ‎`anki`‎، ‎`pdf`‎، ‎`mindmap`‎ |
 | ‎`--as`‎ | تحديد نوع ملف يدويًا: ‎`"midterm.pdf=PAST_EXAM"`‎ |
 | ‎`--progress`‎ | ملف التقدّم المصدَّر من الصفحة (للوضع ‎`revision`‎) |
-| ‎`--paper`‎ | ورقة arXiv أو PDF بحثي ← خط arXivisual القديم |
+| ‎`--paper`‎ | ورقة arXiv أو PDF بحثي ← مهارة arXivisual المنفصلة إن كانت مثبتة |
 
 يقرأ Studyvisual الملفات والمجلدات والملفات المضغوطة معًا؛ القائمة الكاملة للصيغ في ‎`docs/en/FORMATS.md`‎. الامتداد الخاطئ أو المفقود يُكتشف من محتوى الملف.
 

@@ -1,6 +1,10 @@
 # Changelog
 
 ## 1.0.0 - Studyvisual (unreleased)
+### Changed
+- Studyvisual has its own repository (github.com/AAB20/studyvisual). arXivisual stays in
+  github.com/AAB20/arxivisual-skill; `--paper` runs it when it is installed.
+
 ### Added
 - One video look, modelled on dark Manim diagram explainers: black background, bold heading, ideas in rounded
   outlined boxes with a faint fill (teal, green, orange, yellow, purple, red), arrows, the correct answer in green.

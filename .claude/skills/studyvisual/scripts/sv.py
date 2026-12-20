@@ -217,9 +217,9 @@ def cmd_doctor(a):
         False)
     chk("local transcriber (faster-whisper or openai-whisper): audio/video without subtitles", transcriber_available(),
         "pip install faster-whisper (downloads a speech model on first use), or provide .srt/.vtt subtitles", False)
-    chk("arxivisual skill next to studyvisual (only for --paper; videos use the bundled engine)",
-        (Path(__file__).resolve().parents[2] / "arxivisual" / "scripts" / "doctor.py").exists(),
-        "copy .claude/skills/arxivisual next to studyvisual", False)
+    chk("arXivisual skill installed next to studyvisual (only for --paper; videos use the bundled engine)",
+        (Path(__file__).resolve().parents[2] / "arxivisual" / "SKILL.md").exists(),
+        "separate project: github.com/AAB20/arxivisual-skill (python install.py there)", False)
     chk("ffmpeg: built-in video maker (sv.py video) and subtitle tracks inside videos", shutil.which("ffmpeg"),
         "winget install Gyan.FFmpeg (macOS: brew install ffmpeg; Linux: apt install ffmpeg)", False)
     from svlib.video import edge_available, system_voice
